@@ -1,43 +1,64 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Context-Free Visualization of Streaming Object Data</title>
+    <style>
+        body {
+            margin: 0;
+            background: #293950;
+            color: #ecf0f0;
+            font: 1.125rem/1.6 system-ui, sans-serif;
+        }
 
-<meta charset="utf-8">
-<style media="screen" type="text/css">
+        main {
+            max-width: 42rem;
+            margin: 3rem auto;
+            padding: 0 1.25rem;
+        }
 
-    body {
-        font-family: "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", "Roboto Light", "Segoe UI Web Light", "Segoe UI Light", "Segoe UI Web Regular", "Segoe UI", Helvetica, Arial, sans-serif; 
-        margin: 10%;
-        background: #293950;
-        color: #ecf0f0;
-    }
-    
-    section {
-        margin: 4 auto;
-    }
-    h1 {
-        font-weight: normal;
-        font-size: 2.4em;
-        text-align: center;
-    }
-    a {
-        color: gold;
-    }
+        h1 {
+            color: #9bcaef;
+            font-size: clamp(1.8rem, 5vw, 2.4rem);
+            line-height: 1.15;
+        }
 
-    p.score {
-        font-weight: normal;
-        font-size: 2.4em;
-        text-align: center;   
-    }
+        h2 { font-size: 1.25rem; }
+        a { color: gold; }
 
-    misses {
-        color: red;
-    }
-    hits {
-        color: green;
-    }
-</style>
-<!-- ######## This is a comment, visible only in the source editor  ######## -->
-<h1 style="color: #4485b8;">Demonstration of a Context-Free Visualization of Streaming Object Data</h1>
-<p><span style="font-weight: 400;">A software tool for visualizing streaming object data in a context-free manner can be built, and this tool would aid in finding predictor data for known events which are functions of the data.</span></p>
-<p style="text-align: center;"><span style="text-decoration: underline;"><strong><a href="visualizer.html">Demonstration</a></strong></span></p>
-<hr />
-<p><span style="color: #999999; font-weight: 400; font-size: .7em">Carver Q., 2017 "A Context-Free Method of Visualizing Streaming Object Data for the Purpose of Identifying Known-Events: an Implementation and Analysis", Ms, Comp Sci. Thesis, Florida Institue of Technology</span></p>
+        .start {
+            display: inline-block;
+            padding: .5rem 1rem;
+            border-radius: .25rem;
+            background: gold;
+            color: #293950;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #718294;
+            font-size: .9rem;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Context-Free Visualization of Streaming Object Data</h1>
+        <p>Can people spot signals that predict an event in a stream of data without knowing what the individual fields mean? Quinn Carver’s 2017 master’s thesis explored that question by turning streams of structured records into moving clusters of circles.</p>
+
+        <h2>How to read the display</h2>
+        <p>As each record travels from left to right, its fields appear as circles. The emoji identifies the field, the circle color comes from its parent object, and the size reflects the field’s value or length.</p>
+
+        <h2>Try the demo</h2>
+        <p>Watch for recurring icons and changes in circle size. Click a passing circle to try the selection feedback. A green check indicates a hit, and a red X indicates a miss. This demo replays sample data.</p>
+        <p><a class="start" href="public_html/visualizer.html">Start the visualizer</a></p>
+
+        <footer>
+            <a href="https://repository.fit.edu/etd/793/">Read Quinn Carver’s 2017 Florida Institute of Technology thesis</a>
+        </footer>
+    </main>
+</body>
+</html>

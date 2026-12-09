@@ -143,6 +143,13 @@
                         return "circle-" + d.uid;
                     });
 
+            // Lighten the cluster circle behind the emoji.
+            vis.append("use")
+                    .attr("xlink:href", function (d) {
+                        return "#circle-" + d.uid;
+                    }).style("fill", "white")
+                    .style("opacity", 0.5);
+
             vis.append('emoji')
                     .attr('symbol', function (d) {
                         return emojiHash(d.name);
@@ -153,21 +160,10 @@
                     .attr('height', function (d) {
                         return emojiSize; //d.r * 1.5;
                     })
-                    .attr('opacity', 255)
                     .attr("transform", function (d) {
                         //return "translate(" + (-.75 * d.r) + "," + (-.75 * d.r) + ")";
                         return "translate(" + (-.5 * emojiSize) + "," + (-.5 * emojiSize) + ")";
                     });
-
-            //make an alpha mask to tint the emojis the same color as their clusters
-            vis.append("use")
-                    .attr("xlink:href", function (d) {
-                        return "#circle-" + d.uid;
-                    }).style("fill", "white")
-                    .style("opacity", 0.5);
-            //                .transition("clarify")
-            //                .duration(transitTime/4)
-            //                .style("opacity", 0);
 
             //this is the clickable region, transparent and bigger than the object
             vis.append("circle")
