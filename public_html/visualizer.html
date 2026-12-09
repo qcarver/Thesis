@@ -305,7 +305,7 @@
         }
 
 
-        //hash any given string to an emoji name.. gets the icon from eg: https://twemoji.maxcdn.com/svg/1f4af.svg
+        // Hash a string to an emoji name. d3moji.js loads the corresponding local SVG.
         function emojiHash(hashMe) {
             return Object.keys(emojiMap)[Math.abs(hashMe.hashCode()) % Object.keys(emojiMap).length];
         }
